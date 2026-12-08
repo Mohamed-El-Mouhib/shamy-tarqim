@@ -1,6 +1,13 @@
 # shamy-tarqim
 
+[![PyPI version](https://img.shields.io/pypi/v/shamy-tarqim.svg)](https://pypi.org/project/shamy-tarqim/)
+[![Python versions](https://img.shields.io/pypi/pyversions/shamy-tarqim.svg)](https://pypi.org/project/shamy-tarqim/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![tests](https://github.com/omarelshamy25x/shamy-tarqim/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-tarqim/actions/workflows/tests.yml)
+
 The punctuation Arabic uses, and the spacing around it.
+
+علامات الترقيم العربية والمسافات حولها.
 
 Arabic has its own comma `،`, semicolon `؛` and question mark `؟`. Text typed on a phone or
 pasted from a Latin document usually carries `,` `;` `?` instead, and a Latin question mark
