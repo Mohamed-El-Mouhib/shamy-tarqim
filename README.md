@@ -43,7 +43,8 @@ one Arabic name in it keeps its own punctuation, and a line of Arabic gets Arabi
 `to_arabic(text, require_arabic=False)` converts every mark, for text you already know is
 Arabic. `to_latin()` is the same thing in reverse, for text going into an ASCII column.
 
-`fix_spacing(text)` removes a space before punctuation or a closing bracket, puts exactly one
+`fix_spacing(text)` removes a space before punctuation or a closing bracket and after an
+opening bracket, puts exactly one
 space after punctuation when something follows it, squeezes runs of spaces and strips trailing
 spaces. Newlines and words are untouched.
 
@@ -51,7 +52,8 @@ spaces. Newlines and words are untouched.
 
 `problems(text)` reports what is wrong without changing anything, as a list of dicts with
 `code`, `index` and `message`. Codes are `latin-punctuation`,
-`space-before-punctuation`, `missing-space-after-punctuation` and `unbalanced-bracket`. It is
+`space-before-punctuation`, `missing-space-after-punctuation`, `space-after-opening-bracket`
+and `unbalanced-bracket`. It is
 what the `--check` flag prints, and it exits 1 when it finds something, so it works in CI.
 
 `unbalanced(text)` and `mirror(text)` handle brackets: the first finds the ones without a
