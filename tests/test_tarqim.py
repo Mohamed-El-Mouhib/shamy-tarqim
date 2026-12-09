@@ -84,6 +84,22 @@ def test_a_mark_at_the_start_of_arabic_text_converts():
     assert to_arabic("?\u0645\u0631\u062d\u0628\u0627") == "؟مرحبا"
 
 
+@pytest.mark.parametrize("value", ["no", "False", 0, 1, None])
+def test_a_require_arabic_that_is_not_a_bool_is_rejected(value):
+    with pytest.raises(TypeError):
+        to_arabic("hello, world", require_arabic=value)
+
+
+def test_to_latin_rejects_a_require_arabic_that_is_not_a_bool():
+    with pytest.raises(TypeError):
+        to_latin("مرحبا، كيف", require_arabic="no")
+
+
+def test_fix_rejects_a_require_arabic_that_is_not_a_bool():
+    with pytest.raises(TypeError):
+        fix("مرحبا , كيف", require_arabic="no")
+
+
 # --- spacing ---------------------------------------------------------------
 
 

@@ -83,6 +83,11 @@ def _neighbour_is_arabic(text: str, index: int) -> bool:
     return right < len(text) and is_arabic(text[right])
 
 
+def _check_require_arabic(value: bool) -> None:
+    if not isinstance(value, bool):
+        raise TypeError("require_arabic must be a bool, got %s" % type(value).__name__)
+
+
 def to_arabic(text: str, require_arabic: bool = True) -> str:
     """Replace Latin ``,`` ``;`` ``?`` with ``،`` ``؛`` ``؟``.
 
@@ -90,6 +95,7 @@ def to_arabic(text: str, require_arabic: bool = True) -> str:
     to it, so an English sentence keeps its own punctuation. Set it to ``False`` to convert
     every one of them, which is what you want for text you already know is Arabic.
     """
+    _check_require_arabic(require_arabic)
     out = []
     for index, char in enumerate(text):
         replacement = TO_ARABIC.get(char)
@@ -106,6 +112,7 @@ def to_latin(text: str, require_arabic: bool = True) -> str:
     The mirror of :func:`to_arabic`, for text that is going into a Latin document or a
     database column that only takes ASCII.
     """
+    _check_require_arabic(require_arabic)
     out = []
     for index, char in enumerate(text):
         replacement = TO_LATIN.get(char)
@@ -237,4 +244,5 @@ def problems(text: str) -> list:
 
 def fix(text: str, require_arabic: bool = True) -> str:
     """Convert the punctuation next to Arabic text and tidy the spacing around it."""
+    _check_require_arabic(require_arabic)
     return fix_spacing(to_arabic(text, require_arabic=require_arabic))
