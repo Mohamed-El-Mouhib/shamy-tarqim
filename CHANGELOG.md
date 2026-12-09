@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `fix_spacing` removes a space after an opening bracket, and `problems` reports it as `space-after-opening-bracket`.
+
 ## 0.1.0
 
 - `to_arabic` and `to_latin` convert `,` `;` `?` and `،` `؛` `؟` in both directions, only
