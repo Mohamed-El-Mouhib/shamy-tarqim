@@ -30,6 +30,9 @@ NO_SPACE_BEFORE = ",;?.:!%" + ARABIC_COMMA + ARABIC_SEMICOLON + ARABIC_QUESTION 
 #: Closing brackets, which also never take a space before them.
 CLOSERS = ")]}"
 
+#: Opening brackets and quotes, which never take a space after them.
+OPENERS = "([{<\u00ab\u201c\u2018"
+
 #: Bracket and quote pairs, as (left, right). Used to check that they balance.
 PAIRS = {
     "(": ")",
@@ -116,13 +119,15 @@ def to_latin(text: str, require_arabic: bool = True) -> str:
 _MARKS = NO_SPACE_BEFORE + CLOSERS
 _NO_SPACE_BEFORE_RE = re.compile(r"[ \t]+([%s])" % re.escape(_MARKS))
 _SPACE_AFTER_RE = re.compile(r"([%s])(?=[^\s%s])" % (re.escape(NO_SPACE_BEFORE), re.escape(_MARKS)))
+_NO_SPACE_AFTER_OPENER_RE = re.compile(r"([%s])[ \t]+" % re.escape(OPENERS))
 _RUNS_RE = re.compile(r"[ \t]{2,}")
 
 
 def fix_spacing(text: str) -> str:
     """Tidy the spaces around punctuation, without touching the words.
 
-    Removes a space before punctuation or a closing bracket, puts exactly one space after
+    Removes a space before punctuation or a closing bracket and after an opening bracket,
+    puts exactly one space after
     punctuation when something follows it, squeezes runs of spaces, and strips trailing
     spaces at the end of each line. Newlines and the words themselves are left alone.
     """
@@ -130,6 +135,7 @@ def fix_spacing(text: str) -> str:
     for line in text.split("\n"):
         line = line.rstrip()
         line = _NO_SPACE_BEFORE_RE.sub(r"\1", line)
+        line = _NO_SPACE_AFTER_OPENER_RE.sub(r"\1", line)
         line = _SPACE_AFTER_RE.sub(r"\1 ", line)
         line = _RUNS_RE.sub(" ", line)
         lines.append(line)
@@ -173,7 +179,8 @@ def problems(text: str) -> list:
 
     Returns a list of dicts with ``code``, ``index`` and a short ``message``. The codes are
     ``latin-punctuation`` (an ASCII mark next to Arabic text), ``space-before-punctuation``,
-    ``missing-space-after-punctuation`` and ``unbalanced-bracket``.
+    ``missing-space-after-punctuation``, ``space-after-opening-bracket`` and
+    ``unbalanced-bracket``.
     """
     found = []
     for index, char in enumerate(text):
@@ -201,6 +208,19 @@ def problems(text: str) -> list:
                         "code": "missing-space-after-punctuation",
                         "index": index,
                         "message": "a space belongs after %r" % char,
+                    }
+                )
+        if char in OPENERS:
+            following = index + 1
+            has_space = following < len(text) and text[following] in " \t"
+            while following < len(text) and text[following] in " \t":
+                following += 1
+            if has_space and following < len(text):
+                found.append(
+                    {
+                        "code": "space-after-opening-bracket",
+                        "index": index,
+                        "message": "no space after %r" % char,
                     }
                 )
     for index, char in unbalanced(text):

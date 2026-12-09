@@ -103,6 +103,17 @@ def test_a_space_before_a_closing_bracket_is_removed():
     assert fix_spacing("(نص )") == "(نص)"
 
 
+def test_a_space_after_an_opening_bracket_is_removed():
+    assert fix_spacing("( نص )") == "(نص)"
+    assert fix_spacing("نص [ نص ]") == "نص [نص]"
+    assert fix_spacing("(نص تاني)") == "(نص تاني)"
+
+
+def test_a_space_after_an_opening_bracket_is_reported():
+    codes = [item["code"] for item in problems("( نص )")]
+    assert codes == ["space-after-opening-bracket"]
+
+
 def test_lines_are_kept_and_trailing_spaces_stripped():
     assert fix_spacing("سطر   \nسطر تاني") == "سطر\nسطر تاني"
 
